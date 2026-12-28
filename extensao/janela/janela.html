@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Gravador para Suno</title>
+  <link rel="icon" href="../icones/32.png">
+  <link rel="stylesheet" href="janela.css">
+</head>
+<body>
+  <header>
+    <img src="../icones/128.png" alt="" width="36" height="36">
+    <h1>Gravador para Suno</h1>
+  </header>
+
+  <section id="gravacao" hidden>
+    <h2 id="estado" class="corta"></h2>
+    <p id="detalhe" class="corta"></p>
+    <div id="acoes" class="botoes"></div>
+  </section>
+
+  <section aria-live="polite">
+    <h2>Pasta dos MP3</h2>
+    <div class="pasta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <div>
+        <strong id="nome"></strong>
+        <span id="situacao"></span>
+      </div>
+    </div>
+    <div class="botoes">
+      <button id="escolher" type="button">Trocar pasta</button>
+      <button id="padrao" type="button" hidden>Usar Downloads</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Opções</h2>
+    <label class="chave">
+      <span>
+        Pausar o Suno quando a música terminar
+        <small>A gravação para sozinha e o MP3 espera por você na aba do Suno.</small>
+      </span>
+      <input id="pausar" type="checkbox" role="switch">
+    </label>
+  </section>
+
+  <script type="module" src="janela.js"></script>
+</body>
+</html>

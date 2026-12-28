@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Gravador para Suno",
+  "version": "1.3.0",
+  "description": "Grava a música que você tocar no Suno e entrega um MP3 com título e capa, sem silêncio nas pontas e com o volume ajustado.",
+  "minimum_chrome_version": "122",
+  "permissions": ["downloads", "scripting", "storage"],
+  "host_permissions": ["https://suno.com/*"],
+  "background": { "service_worker": "segundo-plano.js" },
+  "action": { "default_title": "Gravador para Suno", "default_popup": "janela/janela.html" },
+  "options_ui": { "page": "janela/janela.html", "open_in_tab": true },
+  "icons": {
+    "16": "icones/16.png",
+    "32": "icones/32.png",
+    "48": "icones/48.png",
+    "128": "icones/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://suno.com/*"],
+      "js": ["conteudo/captura.js", "conteudo/painel.js", "conteudo/principal.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["motor/motor.html", "motor/pasta.js", "motor/nome.js", "icones/suno.png"], "matches": ["https://suno.com/*"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

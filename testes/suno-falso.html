@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Create | Suno</title>
+<style>
+  body { margin: 0; background: #101012; color: #f7f4ef; font: 16px system-ui; }
+  nav, main { padding: 16px; display: flex; gap: 8px; }
+  footer { position: fixed; inset: auto 0 0 0; height: 80px; background: #000; display: flex; gap: 16px; align-items: center; padding: 0 16px; }
+</style>
+<nav><a id="ir-biblioteca" href="/library">Library</a> <a id="ir-criar" href="/create">Create</a></nav>
+<main></main>
+<audio id="active-audio-play" crossorigin="anonymous"></audio>
+<audio id="silent-audio" src="/audio/mudo.mp3"></audio>
+<footer hidden>
+  <a aria-label="" href="#"></a><a aria-label="" href="#"></a>
+  <button id="alternar">Play</button>
+</footer>
+<script>
+  // Imita o player do Suno observado em 27/12/2026: MediaSource por blob, barra atualizada antes
+  // do pause da música anterior, e a próxima da fila entrando sozinha quando uma termina.
+  const FILA = [
+    { titulo: 'Watch Your Seven', arquivo: 'a' },
+    { titulo: 'Watch Your Seven', arquivo: 'b' },
+    { titulo: '\\', arquivo: 'b' },
+    { titulo: 'Só Silêncio', arquivo: 'c' },
+  ];
+  const player = document.getElementById('active-audio-play');
+  const mudo = document.getElementById('silent-audio');
+  const [linkTitulo, linkArtista] = document.querySelectorAll('footer a');
+  let atual = -1;
+  let tocando = false;
+
+  async function abrir(i) {
+    atual = i;
+    tocando = true;
+    const { titulo, arquivo } = FILA[i];
+    linkTitulo.setAttribute('aria-label', `Playbar: Title for ${titulo}`);
+    linkTitulo.textContent = titulo;
+    linkArtista.setAttribute('aria-label', `Playbar: Artist for ${titulo}`);
+    linkArtista.textContent = 'artista de teste';
+    document.querySelector('footer').hidden = false;
+    player.pause();
+    mudo.play().then(() => mudo.pause());
+    const dados = await (await fetch(`/audio/${arquivo}.mp4`)).arrayBuffer();
+    await new Promise((r) => setTimeout(r, 200));
+    const fonte = new MediaSource();
+    player.src = URL.createObjectURL(fonte);
+    player.play().catch(() => {}); // pausar antes de carregar não é erro, como no Suno
+    await new Promise((r) => fonte.addEventListener('sourceopen', r, { once: true }));
+    const trilha = fonte.addSourceBuffer('audio/mp4; codecs="mp4a.40.2"');
+    trilha.addEventListener('updateend', () => fonte.endOfStream(), { once: true });
+    trilha.appendBuffer(dados);
+  }
+  function alternar() {
+    if (player.paused) player.play().catch(() => {});
+    else player.pause();
+  }
+  // Como no Suno: ao terminar, volta para 0:00 e só depois passa para a próxima.
+  player.addEventListener('ended', () => {
+    player.currentTime = 0;
+    if (atual === 0) setTimeout(abrir, 500, 1);
+  });
+  const botao = document.getElementById('alternar');
+  botao.onclick = alternar;
+  player.addEventListener('play', () => botao.setAttribute('aria-label', 'Playbar: Pause button'));
+  player.addEventListener('pause', () => botao.setAttribute('aria-label', 'Playbar: Play button'));
+  addEventListener('keydown', (e) => e.code === 'Space' && alternar());
+  FILA.forEach(({ titulo }, i) => {
+    const b = document.createElement('button');
+    b.id = `musica-${i}`;
+    b.textContent = `Tocar ${titulo}`;
+    b.onclick = () => abrir(i);
+    document.querySelector('main').append(b);
+  });
+  for (const a of document.querySelectorAll('nav a')) {
+    a.onclick = (e) => {
+      e.preventDefault();
+      history.pushState({}, '', a.href);
+    };
+  }
+</script>
+</html>

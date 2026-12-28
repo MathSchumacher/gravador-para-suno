@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --fundo: #101012;
+  --cartao: #1c1c1f;
+  --alto: #252529;
+  --realce: #38383e;
+  --texto: #f7f4ef;
+  --texto-2: #a3a3a3;
+  --rosa: #fd429c;
+  --curva: cubic-bezier(.4, 0, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  width: 360px;
+  padding: 16px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 14px/20px "Neue Montreal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.aba { width: min(480px, 100%); margin: 0 auto; padding: 56px 20px; }
+header { display: flex; align-items: center; gap: 12px; padding: 0 4px 4px; }
+header img { border-radius: 8px; }
+h1 { font-size: 17px; line-height: 24px; font-weight: 500; }
+section { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--cartao); }
+h2 { font-size: 15px; line-height: 20px; font-weight: 500; }
+p, small { color: var(--texto-2); }
+section > p { margin-top: 4px; }
+small { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; }
+.corta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pasta { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.pasta div { min-width: 0; }
+.pasta strong { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.pasta span { color: var(--texto-2); }
+svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.botoes button { flex: 1; }
+button {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--alto);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s var(--curva);
+}
+button:hover { background: var(--realce); }
+button.forte { background: var(--texto); color: var(--fundo); }
+button.forte:hover { background: #fff; }
+.chave { display: flex; align-items: center; gap: 16px; margin-top: 12px; cursor: pointer; }
+.chave > span { flex: 1; }
+.chave input { flex: none; appearance: none; width: 40px; height: 24px; border-radius: 9999px; background: var(--realce); cursor: pointer; transition: background-color .2s var(--curva); }
+.chave input::before { content: ""; display: block; width: 18px; height: 18px; margin: 3px; border-radius: 50%; background: var(--texto); transition: transform .2s var(--curva); }
+.chave input:checked { background: var(--rosa); }
+.chave input:checked::before { transform: translateX(16px); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
